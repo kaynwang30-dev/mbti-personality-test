@@ -1,0 +1,16 @@
+# System files
+$null
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local server scripts
+server.ps1
+start-server.bat
+
+# IDE
+.vscode/
+.idea/
+
+# CodeBuddy
+.codebuddy/

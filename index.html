@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MBTI 16型人格测试 | 探索真实的你</title>
+    <meta name="description" content="专业MBTI十六型人格测试，简易版免费体验，深度版全面解析你的性格密码">
+    <link rel="preconnect" href="https://fonts.loli.net" crossorigin>
+    <link href="https://fonts.loli.net/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Fallback: 如果CDN不可用，使用系统字体 -->
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-display: swap;
+            src: local('Inter'), local('Inter-Regular');
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 首页 -->
+        <section id="page-home" class="page active">
+            <div class="home-container">
+                <nav class="home-nav">
+                    <div class="logo">MBTI<span class="logo-dot">.</span></div>
+                    <div class="nav-badge">16 Personalities</div>
+                </nav>
+                
+                <div class="hero-section">
+                    <div class="hero-tag">PERSONALITY TEST</div>
+                    <h1 class="hero-title">
+                        探索<br>
+                        <span class="hero-highlight">真实的你</span>
+                    </h1>
+                    <p class="hero-desc">
+                        基于荣格心理类型理论，通过四个维度精准描绘你的性格画像。<br>
+                        了解自己，是一切成长的起点。
+                    </p>
+                </div>
+
+                <div class="test-cards">
+                    <div class="test-card" onclick="startTest('simple')">
+                        <div class="card-header">
+                            <span class="card-badge free">免费</span>
+                            <span class="card-time">约 5 分钟</span>
+                        </div>
+                        <h3 class="card-title">快速测试</h3>
+                        <p class="card-desc">28 道精选题目，快速了解你的人格类型</p>
+                        <div class="card-features">
+                            <div class="feature-item">✓ 基础人格类型分析</div>
+                            <div class="feature-item">✓ 四维度倾向图表</div>
+                            <div class="feature-item">✓ 性格关键词概览</div>
+                        </div>
+                        <button class="card-btn">开始测试 →</button>
+                    </div>
+
+                    <div class="test-card premium" onclick="startTest('deep')">
+                        <div class="card-header">
+                            <span class="card-badge pro">深度版</span>
+                            <span class="card-time">约 15 分钟</span>
+                        </div>
+                        <div class="card-price">
+                            <span class="price-amount">¥9.9</span>
+                            <span class="price-original">¥29.9</span>
+                        </div>
+                        <h3 class="card-title">全面解析</h3>
+                        <p class="card-desc">70 道专业题目，深度挖掘你的性格密码</p>
+                        <div class="card-features">
+                            <div class="feature-item">✓ 完整人格类型深度报告</div>
+                            <div class="feature-item">✓ 职业发展建议</div>
+                            <div class="feature-item">✓ 人际关系指南</div>
+                            <div class="feature-item">✓ 个人成长路径</div>
+                            <div class="feature-item">✓ 最佳伴侣匹配</div>
+                        </div>
+                        <button class="card-btn btn-pro">解锁深度测试 →</button>
+                    </div>
+                </div>
+
+                <div class="home-stats">
+                    <div class="stat-item">
+                        <div class="stat-num" data-count="2847563">0</div>
+                        <div class="stat-label">累计测试人数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">16</div>
+                        <div class="stat-label">人格类型</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num">98%</div>
+                        <div class="stat-label">用户满意度</div>
+                    </div>
+                </div>
+
+                <div class="personality-preview">
+                    <h2 class="section-title">16种人格类型</h2>
+                    <p class="section-subtitle">点击任意类型查看详细解析</p>
+                    <div class="type-grid">
+                        <div class="type-group">
+                            <div class="group-label">
+                                <span class="group-icon">🧠</span>
+                                分析师
+                            </div>
+                            <div class="type-items">
+                                <div class="type-chip" data-type="INTJ" onclick="showTypeDetail('INTJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">INTJ</span>
+                                        <span class="type-rarity">2.1%</span>
+                                    </div>
+                                    <span class="type-name">建筑师</span>
+                                    <p class="type-brief">战略思维的独立思考者</p>
+                                </div>
+                                <div class="type-chip" data-type="INTP" onclick="showTypeDetail('INTP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">INTP</span>
+                                        <span class="type-rarity">3.3%</span>
+                                    </div>
+                                    <span class="type-name">逻辑学家</span>
+                                    <p class="type-brief">好奇心驱动的创新者</p>
+                                </div>
+                                <div class="type-chip" data-type="ENTJ" onclick="showTypeDetail('ENTJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ENTJ</span>
+                                        <span class="type-rarity">1.8%</span>
+                                    </div>
+                                    <span class="type-name">指挥官</span>
+                                    <p class="type-brief">天生的领导者和决策者</p>
+                                </div>
+                                <div class="type-chip" data-type="ENTP" onclick="showTypeDetail('ENTP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ENTP</span>
+                                        <span class="type-rarity">3.2%</span>
+                                    </div>
+                                    <span class="type-name">辩论家</span>
+                                    <p class="type-brief">充满创意的思想挑战者</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="type-group">
+                            <div class="group-label">
+                                <span class="group-icon">💚</span>
+                                外交家
+                            </div>
+                            <div class="type-items">
+                                <div class="type-chip" data-type="INFJ" onclick="showTypeDetail('INFJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">INFJ</span>
+                                        <span class="type-rarity">1.5%</span>
+                                    </div>
+                                    <span class="type-name">提倡者</span>
+                                    <p class="type-brief">理想主义的守护者</p>
+                                </div>
+                                <div class="type-chip" data-type="INFP" onclick="showTypeDetail('INFP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">INFP</span>
+                                        <span class="type-rarity">4.4%</span>
+                                    </div>
+                                    <span class="type-name">调停者</span>
+                                    <p class="type-brief">温柔的理想主义者</p>
+                                </div>
+                                <div class="type-chip" data-type="ENFJ" onclick="showTypeDetail('ENFJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ENFJ</span>
+                                        <span class="type-rarity">2.5%</span>
+                                    </div>
+                                    <span class="type-name">主人公</span>
+                                    <p class="type-brief">充满魅力的天生领袖</p>
+                                </div>
+                                <div class="type-chip" data-type="ENFP" onclick="showTypeDetail('ENFP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ENFP</span>
+                                        <span class="type-rarity">8.1%</span>
+                                    </div>
+                                    <span class="type-name">竞选者</span>
+                                    <p class="type-brief">充满热情的自由灵魂</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="type-group">
+                            <div class="group-label">
+                                <span class="group-icon">🛡️</span>
+                                守护者
+                            </div>
+                            <div class="type-items">
+                                <div class="type-chip" data-type="ISTJ" onclick="showTypeDetail('ISTJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ISTJ</span>
+                                        <span class="type-rarity">11.6%</span>
+                                    </div>
+                                    <span class="type-name">物流师</span>
+                                    <p class="type-brief">可靠而务实的守护者</p>
+                                </div>
+                                <div class="type-chip" data-type="ISFJ" onclick="showTypeDetail('ISFJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ISFJ</span>
+                                        <span class="type-rarity">13.8%</span>
+                                    </div>
+                                    <span class="type-name">守卫者</span>
+                                    <p class="type-brief">温暖而忠诚的守护者</p>
+                                </div>
+                                <div class="type-chip" data-type="ESTJ" onclick="showTypeDetail('ESTJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ESTJ</span>
+                                        <span class="type-rarity">8.7%</span>
+                                    </div>
+                                    <span class="type-name">总经理</span>
+                                    <p class="type-brief">务实的组织者和管理者</p>
+                                </div>
+                                <div class="type-chip" data-type="ESFJ" onclick="showTypeDetail('ESFJ')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ESFJ</span>
+                                        <span class="type-rarity">12.3%</span>
+                                    </div>
+                                    <span class="type-name">执政官</span>
+                                    <p class="type-brief">热心的社交组织者</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="type-group">
+                            <div class="group-label">
+                                <span class="group-icon">🧭</span>
+                                探险家
+                            </div>
+                            <div class="type-items">
+                                <div class="type-chip" data-type="ISTP" onclick="showTypeDetail('ISTP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ISTP</span>
+                                        <span class="type-rarity">5.4%</span>
+                                    </div>
+                                    <span class="type-name">鉴赏家</span>
+                                    <p class="type-brief">冷静的实践者</p>
+                                </div>
+                                <div class="type-chip" data-type="ISFP" onclick="showTypeDetail('ISFP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ISFP</span>
+                                        <span class="type-rarity">8.8%</span>
+                                    </div>
+                                    <span class="type-name">探险家</span>
+                                    <p class="type-brief">温和的艺术家</p>
+                                </div>
+                                <div class="type-chip" data-type="ESTP" onclick="showTypeDetail('ESTP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ESTP</span>
+                                        <span class="type-rarity">4.3%</span>
+                                    </div>
+                                    <span class="type-name">企业家</span>
+                                    <p class="type-brief">充满活力的行动派</p>
+                                </div>
+                                <div class="type-chip" data-type="ESFP" onclick="showTypeDetail('ESFP')">
+                                    <div class="type-chip-header">
+                                        <span class="type-code">ESFP</span>
+                                        <span class="type-rarity">8.5%</span>
+                                    </div>
+                                    <span class="type-name">表演者</span>
+                                    <p class="type-brief">天生的社交明星</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 人格类型详情弹窗 -->
+                <div class="type-detail-modal" id="type-detail-modal" style="display:none;">
+                    <div class="type-detail-backdrop" onclick="closeTypeDetail()"></div>
+                    <div class="type-detail-modal-body">
+                        <button class="qr-close-btn" onclick="closeTypeDetail()">✕</button>
+                        <div id="type-detail-content"></div>
+                    </div>
+                </div>
+
+                <footer class="home-footer">
+                    <p>本测试基于 Myers-Briggs Type Indicator 理论框架</p>
+                    <p>仅供自我探索参考，不构成专业心理诊断</p>
+                </footer>
+            </div>
+        </section>
+
+        <!-- 付费页 -->
+        <section id="page-payment" class="page">
+            <div class="payment-container">
+                <div class="payment-top-bar">
+                    <button class="back-btn" onclick="goHome()">← 返回</button>
+                    <div class="payment-top-badge">
+                        <span class="top-badge-dot"></span>
+                        <span id="payment-live-count">1,247 人正在测试</span>
+                    </div>
+                </div>
+                <div class="payment-content">
+                    <!-- 限时标识 -->
+                    <div class="payment-urgency">
+                        <div class="urgency-badge">
+                            <span class="urgency-flash">⚡</span>
+                            限时特惠
+                        </div>
+                        <div class="urgency-countdown" id="payment-countdown">
+                            <span class="countdown-label">优惠剩余</span>
+                            <div class="countdown-timer">
+                                <span class="countdown-num" id="cd-hours">02</span>
+                                <span class="countdown-sep">:</span>
+                                <span class="countdown-num" id="cd-minutes">59</span>
+                                <span class="countdown-sep">:</span>
+                                <span class="countdown-num" id="cd-seconds">47</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="payment-title">解锁深度人格解析</h2>
+                    <p class="payment-subtitle">70道专业题目 · 完整性格报告 · 终身可查</p>
+                    
+                    <!-- 定价卡片 -->
+                    <div class="payment-price-card">
+                        <div class="price-card-badge">最受欢迎</div>
+                        <div class="price-card-inner">
+                            <div class="price-main-row">
+                                <span class="payment-currency">¥</span>
+                                <span class="payment-price">9.9</span>
+                                <span class="payment-original">¥29.9</span>
+                            </div>
+                            <div class="price-save-tag">节省 ¥20 · 限时3.3折</div>
+                        </div>
+                    </div>
+
+                    <!-- 功能对比表 -->
+                    <div class="payment-compare">
+                        <div class="compare-header">
+                            <span></span>
+                            <span class="compare-col-free">免费版</span>
+                            <span class="compare-col-pro">深度版</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">题目数量</span>
+                            <span class="compare-val">28题</span>
+                            <span class="compare-val pro">70题 ✦</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">基础类型分析</span>
+                            <span class="compare-val">✓</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">四维度图表</span>
+                            <span class="compare-val">✓</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">优劣势分析</span>
+                            <span class="compare-val dim">—</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">职业发展建议</span>
+                            <span class="compare-val dim">—</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">人际关系指南</span>
+                            <span class="compare-val dim">—</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">最佳伴侣匹配</span>
+                            <span class="compare-val dim">—</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                        <div class="compare-row">
+                            <span class="compare-feature">个人成长路径</span>
+                            <span class="compare-val dim">—</span>
+                            <span class="compare-val pro">✓</span>
+                        </div>
+                    </div>
+
+                    <!-- 用户评价 -->
+                    <div class="payment-reviews">
+                        <h3 class="reviews-title">用户评价</h3>
+                        <div class="reviews-scroll" id="reviews-scroll">
+                            <div class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-text">"比我做过的所有MBTI测试都准，职业建议真的有启发！"</p>
+                                <div class="review-author">
+                                    <span class="review-avatar">L</span>
+                                    <div>
+                                        <div class="review-name">Lily · INFJ</div>
+                                        <div class="review-time">3天前</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-text">"深度版的分析太精准了，伴侣匹配让我和对象聊了一晚上。"</p>
+                                <div class="review-author">
+                                    <span class="review-avatar">K</span>
+                                    <div>
+                                        <div class="review-name">Kevin · ENTP</div>
+                                        <div class="review-time">1周前</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-card">
+                                <div class="review-stars">★★★★★</div>
+                                <p class="review-text">"9.9真的超值，成长建议帮我想清楚了很多事情。"</p>
+                                <div class="review-author">
+                                    <span class="review-avatar">M</span>
+                                    <div>
+                                        <div class="review-name">Mia · ISFP</div>
+                                        <div class="review-time">2周前</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 支付方式选择 -->
+                    <div class="payment-methods">
+                        <div class="method-item active" data-method="wechat">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#07C160"/>
+                                <path d="M8 10C8.55 10 9 9.55 9 9C9 8.45 8.55 8 8 8C7.45 8 7 8.45 7 9C7 9.55 7.45 10 8 10Z" fill="white"/>
+                                <path d="M12 10C12.55 10 13 9.55 13 9C13 8.45 12.55 8 12 8C11.45 8 11 8.45 11 9C11 9.55 11.45 10 12 10Z" fill="white"/>
+                                <path d="M6 13C6 15.21 8.24 17 11 17C11.34 17 11.67 16.97 12 16.93L14.5 18.5V16.5C15.96 15.63 17 14.4 17 13C17 10.79 14.76 9 12 9" stroke="white" stroke-width="1.2"/>
+                            </svg>
+                            <span>微信支付</span>
+                        </div>
+                        <div class="method-item" data-method="alipay">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" fill="#1677FF"/>
+                                <path d="M7 12H17M12 7V17" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                            <span>支付宝</span>
+                        </div>
+
+                    </div>
+
+                    <!-- 支付按钮 -->
+                    <button class="payment-btn" id="payment-btn" onclick="processPayment()">
+                        <span class="btn-text">立即支付 ¥9.9</span>
+                        <span class="btn-loading" style="display:none;">
+                            <span class="spinner"></span> 支付处理中...
+                        </span>
+                    </button>
+
+                    <!-- 底部保障 -->
+                    <div class="payment-guarantee-row">
+                        <div class="guarantee-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M8 1L2 4V7.5C2 11.09 4.56 14.42 8 15.5C11.44 14.42 14 11.09 14 7.5V4L8 1Z" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M5.5 8L7 9.5L10.5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                            </svg>
+                            <span>安全支付</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M8 4V8.5L10.5 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                            </svg>
+                            <span>7天可退</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="2" y="3" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M2 6H14" stroke="currentColor" stroke-width="1.2"/>
+                            </svg>
+                            <span>终身有效</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-footer-note">
+                        支付即表示同意 <a href="javascript:void(0)" class="payment-link">服务协议</a> 与 <a href="javascript:void(0)" class="payment-link">隐私政策</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 答题页 -->
+        <section id="page-quiz" class="page">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <button class="back-btn" onclick="confirmQuit()">✕</button>
+                    <div class="quiz-progress-info">
+                        <span id="quiz-current">1</span> / <span id="quiz-total">28</span>
+                    </div>
+                    <div class="quiz-type-badge" id="quiz-type-badge">快速版</div>
+                </div>
+                
+                <div class="quiz-progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="quiz-body">
+                    <div class="quiz-dimension" id="quiz-dimension">E / I 维度</div>
+                    <h2 class="quiz-question" id="quiz-question">加载中...</h2>
+                    
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options rendered by JS -->
+                    </div>
+                </div>
+
+                <div class="quiz-footer">
+                    <button class="quiz-nav-btn" id="btn-prev" onclick="prevQuestion()" disabled>
+                        ← 上一题
+                    </button>
+                    <div class="quiz-dots" id="quiz-dots"></div>
+                    <button class="quiz-nav-btn" id="btn-next" onclick="nextQuestion()" disabled>
+                        下一题 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 解析Loading页 -->
+        <section id="page-loading" class="page">
+            <div class="loading-container">
+                <!-- 背景粒子系统 -->
+                <div class="loading-particles" id="loading-particles"></div>
+
+                <!-- 核心动画视觉 -->
+                <div class="loading-visual">
+                    <!-- 外圈旋转环 -->
+                    <div class="loading-ring ring-outer">
+                        <svg viewBox="0 0 200 200" width="200" height="200">
+                            <defs>
+                                <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#0a0a0a;stop-opacity:1"/>
+                                    <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:0"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#f0f0f0" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#ring-gradient)" stroke-width="2.5" 
+                                    stroke-dasharray="180 385" stroke-linecap="round" class="ring-arc"/>
+                        </svg>
+                    </div>
+                    <!-- 中圈脉冲环 -->
+                    <div class="loading-ring ring-middle">
+                        <svg viewBox="0 0 160 160" width="160" height="160">
+                            <circle cx="80" cy="80" r="70" fill="none" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4 8"/>
+                        </svg>
+                    </div>
+                    <!-- 内圈刻度环 -->
+                    <div class="loading-ring ring-inner">
+                        <svg viewBox="0 0 120 120" width="120" height="120">
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#f0f0f0" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <!-- 脑波扫描线 -->
+                    <div class="brain-scan-line"></div>
+                    <!-- 中心数字 -->
+                    <div class="loading-center">
+                        <span class="loading-percent" id="loading-percent">0</span>
+                        <span class="loading-percent-sign">%</span>
+                    </div>
+                    <!-- 四角维度指示器 -->
+                    <div class="dim-indicator dim-top" id="dim-ind-ei">
+                        <span class="dim-ind-label">E / I</span>
+                        <div class="dim-ind-bar"><div class="dim-ind-fill" id="dim-ind-ei-fill"></div></div>
+                    </div>
+                    <div class="dim-indicator dim-right" id="dim-ind-sn">
+                        <span class="dim-ind-label">S / N</span>
+                        <div class="dim-ind-bar"><div class="dim-ind-fill" id="dim-ind-sn-fill"></div></div>
+                    </div>
+                    <div class="dim-indicator dim-bottom" id="dim-ind-tf">
+                        <span class="dim-ind-label">T / F</span>
+                        <div class="dim-ind-bar"><div class="dim-ind-fill" id="dim-ind-tf-fill"></div></div>
+                    </div>
+                    <div class="dim-indicator dim-left" id="dim-ind-jp">
+                        <span class="dim-ind-label">J / P</span>
+                        <div class="dim-ind-bar"><div class="dim-ind-fill" id="dim-ind-jp-fill"></div></div>
+                    </div>
+                </div>
+
+                <!-- 标题 -->
+                <h2 class="loading-title" id="loading-title">正在分析你的人格特征</h2>
+                <p class="loading-subtitle" id="loading-subtitle">基于你的答题数据进行深度分析</p>
+
+                <!-- 步骤指示器 -->
+                <div class="loading-steps">
+                    <div class="load-step active" id="step-1">
+                        <span class="step-dot"></span>
+                        <span class="step-text">收集答题数据</span>
+                        <span class="step-check">✓</span>
+                    </div>
+                    <div class="load-step" id="step-2">
+                        <span class="step-dot"></span>
+                        <span class="step-text">分析四维度倾向</span>
+                        <span class="step-check">✓</span>
+                    </div>
+                    <div class="load-step" id="step-3">
+                        <span class="step-dot"></span>
+                        <span class="step-text">匹配人格类型</span>
+                        <span class="step-check">✓</span>
+                    </div>
+                    <div class="load-step" id="step-4">
+                        <span class="step-dot"></span>
+                        <span class="step-text">生成个性化报告</span>
+                        <span class="step-check">✓</span>
+                    </div>
+                </div>
+
+                <!-- 实时分析数据流 -->
+                <div class="loading-datastream" id="loading-datastream">
+                    <div class="datastream-line"></div>
+                    <div class="datastream-line"></div>
+                    <div class="datastream-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section id="page-result" class="page">
+            <div class="result-container" id="result-container">
+                <!-- 结果头部 - 重新设计 -->
+                <div class="result-hero">
+                    <div class="result-confetti" id="result-confetti"></div>
+                    <div class="result-tag">YOUR PERSONALITY TYPE</div>
+                    <div class="result-type-wrapper">
+                        <span class="result-type-letter" data-index="0">I</span>
+                        <span class="result-type-letter" data-index="1">N</span>
+                        <span class="result-type-letter" data-index="2">T</span>
+                        <span class="result-type-letter" data-index="3">J</span>
+                    </div>
+                    <div class="result-name" id="result-name">建筑师</div>
+                    <div class="result-rarity" id="result-rarity">
+                        <span class="rarity-icon">◆</span>
+                        全球人口占比 2.1%
+                    </div>
+                    <p class="result-motto" id="result-motto">"万事皆有改善空间"</p>
+                </div>
+
+                <!-- 四维度分析 - 增强版 -->
+                <div class="result-section result-animate" data-animate="fade-up">
+                    <h3 class="section-heading">四维度分析</h3>
+                    <div class="dimension-bars">
+                        <div class="dim-bar-item" data-animate="slide-right" data-delay="0">
+                            <div class="dim-labels">
+                                <span class="dim-label-left">外向 (E)</span>
+                                <span class="dim-label-right">内向 (I)</span>
+                            </div>
+                            <div class="dim-bar">
+                                <div class="dim-fill dim-fill-left" id="dim-ei-left" style="width:0%"></div>
+                                <div class="dim-fill dim-fill-right" id="dim-ei-right" style="width:0%"></div>
+                            </div>
+                            <div class="dim-values">
+                                <span id="dim-e-val" class="dim-val-animated">0%</span>
+                                <span id="dim-i-val" class="dim-val-animated">0%</span>
+                            </div>
+                        </div>
+                        <div class="dim-bar-item" data-animate="slide-right" data-delay="100">
+                            <div class="dim-labels">
+                                <span class="dim-label-left">感觉 (S)</span>
+                                <span class="dim-label-right">直觉 (N)</span>
+                            </div>
+                            <div class="dim-bar">
+                                <div class="dim-fill dim-fill-left" id="dim-sn-left" style="width:0%"></div>
+                                <div class="dim-fill dim-fill-right" id="dim-sn-right" style="width:0%"></div>
+                            </div>
+                            <div class="dim-values">
+                                <span id="dim-s-val" class="dim-val-animated">0%</span>
+                                <span id="dim-n-val" class="dim-val-animated">0%</span>
+                            </div>
+                        </div>
+                        <div class="dim-bar-item" data-animate="slide-right" data-delay="200">
+                            <div class="dim-labels">
+                                <span class="dim-label-left">思维 (T)</span>
+                                <span class="dim-label-right">情感 (F)</span>
+                            </div>
+                            <div class="dim-bar">
+                                <div class="dim-fill dim-fill-left" id="dim-tf-left" style="width:0%"></div>
+                                <div class="dim-fill dim-fill-right" id="dim-tf-right" style="width:0%"></div>
+                            </div>
+                            <div class="dim-values">
+                                <span id="dim-t-val" class="dim-val-animated">0%</span>
+                                <span id="dim-f-val" class="dim-val-animated">0%</span>
+                            </div>
+                        </div>
+                        <div class="dim-bar-item" data-animate="slide-right" data-delay="300">
+                            <div class="dim-labels">
+                                <span class="dim-label-left">判断 (J)</span>
+                                <span class="dim-label-right">知觉 (P)</span>
+                            </div>
+                            <div class="dim-bar">
+                                <div class="dim-fill dim-fill-left" id="dim-jp-left" style="width:0%"></div>
+                                <div class="dim-fill dim-fill-right" id="dim-jp-right" style="width:0%"></div>
+                            </div>
+                            <div class="dim-values">
+                                <span id="dim-j-val" class="dim-val-animated">0%</span>
+                                <span id="dim-p-val" class="dim-val-animated">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 性格概述 -->
+                <div class="result-section result-animate" data-animate="fade-up">
+                    <h3 class="section-heading">性格概述</h3>
+                    <p class="result-description" id="result-description">加载中...</p>
+                </div>
+
+                <!-- 关键特质 -->
+                <div class="result-section result-animate" data-animate="fade-up">
+                    <h3 class="section-heading">关键特质</h3>
+                    <div class="traits-grid" id="traits-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- 人格类型速览卡片 -->
+                <div class="result-section result-animate" data-animate="fade-up">
+                    <h3 class="section-heading">人格速览</h3>
+                    <div class="type-snapshot" id="type-snapshot">
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">⚡</div>
+                            <div class="snapshot-label">能量来源</div>
+                            <div class="snapshot-value" id="snapshot-energy">内在世界</div>
+                        </div>
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">👁</div>
+                            <div class="snapshot-label">认知方式</div>
+                            <div class="snapshot-value" id="snapshot-perceive">直觉感知</div>
+                        </div>
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">🧠</div>
+                            <div class="snapshot-label">决策偏好</div>
+                            <div class="snapshot-value" id="snapshot-decide">理性分析</div>
+                        </div>
+                        <div class="snapshot-item">
+                            <div class="snapshot-icon">🎯</div>
+                            <div class="snapshot-label">生活方式</div>
+                            <div class="snapshot-value" id="snapshot-lifestyle">有序计划</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 深度解析（付费内容） -->
+                <div class="result-section deep-content" id="deep-content">
+                    <div class="deep-section result-animate" data-animate="fade-up" id="section-strengths">
+                        <h3 class="section-heading">优势与劣势</h3>
+                        <div class="strength-weakness">
+                            <div class="sw-col">
+                                <h4 class="sw-title sw-strength">✦ 优势</h4>
+                                <ul class="sw-list" id="strengths-list"></ul>
+                            </div>
+                            <div class="sw-col">
+                                <h4 class="sw-title sw-weakness">✦ 需要注意</h4>
+                                <ul class="sw-list" id="weaknesses-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="deep-section result-animate" data-animate="fade-up" id="section-career">
+                        <h3 class="section-heading">职业发展建议</h3>
+                        <p class="career-intro" id="career-intro"></p>
+                        <div class="career-grid" id="career-grid"></div>
+                    </div>
+
+                    <div class="deep-section result-animate" data-animate="fade-up" id="section-relationship">
+                        <h3 class="section-heading">人际关系指南</h3>
+                        <p class="relationship-desc" id="relationship-desc"></p>
+                        <div class="compatibility-section">
+                            <h4 class="compat-title">最佳伴侣类型</h4>
+                            <div class="compat-types" id="compat-types"></div>
+                        </div>
+                    </div>
+
+                    <div class="deep-section result-animate" data-animate="fade-up" id="section-growth">
+                        <h3 class="section-heading">个人成长路径</h3>
+                        <div class="growth-tips" id="growth-tips"></div>
+                    </div>
+                </div>
+
+                <!-- 免费版付费解锁提示 -->
+                <div class="unlock-prompt" id="unlock-prompt" style="display:none;">
+                    <!-- 模糊预览内容 -->
+                    <div class="unlock-blur-content">
+                        <div class="unlock-preview-section">
+                            <div class="blur-heading"></div>
+                            <div class="blur-placeholder"></div>
+                            <div class="blur-placeholder short"></div>
+                            <div class="blur-placeholder"></div>
+                        </div>
+                        <div class="unlock-preview-section">
+                            <div class="blur-heading"></div>
+                            <div class="blur-grid">
+                                <div class="blur-card"></div>
+                                <div class="blur-card"></div>
+                                <div class="blur-card"></div>
+                                <div class="blur-card"></div>
+                            </div>
+                        </div>
+                        <div class="unlock-preview-section">
+                            <div class="blur-heading"></div>
+                            <div class="blur-placeholder medium"></div>
+                            <div class="blur-placeholder"></div>
+                            <div class="blur-chip-row">
+                                <div class="blur-chip"></div>
+                                <div class="blur-chip"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 解锁覆盖层 -->
+                    <div class="unlock-overlay">
+                        <div class="unlock-lock-ring">
+                            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                <rect x="10" y="22" width="28" height="20" rx="4" stroke="currentColor" stroke-width="2.5"/>
+                                <path d="M16 22V16C16 11.58 19.58 8 24 8C28.42 8 32 11.58 32 16V22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <circle cx="24" cy="32" r="3" fill="currentColor"/>
+                                <path d="M24 35V38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="unlock-title">深度报告已生成</h3>
+                        <p class="unlock-desc">解锁查看完整的人格深度解析</p>
+                        <div class="unlock-features">
+                            <span class="unlock-feature-tag">✦ 优劣势分析</span>
+                            <span class="unlock-feature-tag">✦ 职业建议</span>
+                            <span class="unlock-feature-tag">✦ 人际指南</span>
+                            <span class="unlock-feature-tag">✦ 伴侣匹配</span>
+                            <span class="unlock-feature-tag">✦ 成长路径</span>
+                        </div>
+                        <button class="unlock-btn" onclick="showPaymentFromResult()">
+                            <span class="unlock-btn-price">¥9.9</span>
+                            <span class="unlock-btn-text">解锁完整报告</span>
+                            <span class="unlock-btn-original">¥29.9</span>
+                        </button>
+                        <div class="unlock-guarantee-mini">
+                            🔒 安全支付 · 7天可退 · 终身有效
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 操作区 -->
+                <div class="result-actions result-animate" data-animate="fade-up">
+                    <button class="action-btn action-share" onclick="generateShareCard()">
+                        📤 生成分享卡片
+                    </button>
+                    <button class="action-btn action-retry" onclick="goHome()">
+                        🔄 重新测试
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分享卡片弹窗 -->
+        <div class="share-modal" id="share-modal" style="display:none;">
+            <div class="share-backdrop" onclick="closeShareModal()"></div>
+            <div class="share-content">
+                <div class="share-header">
+                    <h3>你的人格卡片</h3>
+                    <button class="share-close" onclick="closeShareModal()">✕</button>
+                </div>
+                <div class="share-card-wrapper">
+                    <canvas id="share-canvas" width="750" height="1334"></canvas>
+                </div>
+                <div class="share-actions">
+                    <button class="share-btn" onclick="saveShareCard()">💾 保存图片</button>
+                    <button class="share-btn share-btn-wechat" onclick="shareToWechat()">📱 分享到微信</button>
+                </div>
+                <p class="share-tip">长按图片即可保存或分享到微信</p>
+            </div>
+        </div>
+
+        <!-- 二维码支付弹窗 -->
+        <div class="qr-payment-modal" id="qr-payment-modal" style="display:none;">
+            <div class="qr-payment-backdrop" onclick="closeQRPayment()"></div>
+            <div class="qr-payment-box">
+                <button class="qr-close-btn" onclick="closeQRPayment()">✕</button>
+                <div class="qr-payment-header">
+                    <div class="qr-payment-icon" id="qr-payment-icon"></div>
+                    <h3 class="qr-payment-title" id="qr-payment-title">微信支付</h3>
+                    <p class="qr-payment-amount">¥<span id="qr-payment-price">9.9</span></p>
+                </div>
+                <div class="qr-code-wrapper">
+                    <img class="qr-code-img" id="qr-code-img" src="" alt="收款码">
+                    <p class="qr-scan-tip" id="qr-scan-tip">请使用微信扫一扫</p>
+                </div>
+                <div class="qr-payment-steps">
+                    <div class="qr-step">
+                        <span class="qr-step-num">1</span>
+                        <span class="qr-step-text">截图或长按保存二维码</span>
+                    </div>
+                    <div class="qr-step">
+                        <span class="qr-step-num">2</span>
+                        <span class="qr-step-text" id="qr-step-open">打开微信扫码付款</span>
+                    </div>
+                    <div class="qr-step">
+                        <span class="qr-step-num">3</span>
+                        <span class="qr-step-text">付款后点击下方确认按钮</span>
+                    </div>
+                </div>
+                <div class="qr-passcode-tip">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 6.5V10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.5" r="0.8" fill="currentColor"/></svg>
+                    <span>付款后请加微信 <strong>JiangHua_shijian</strong> 获取解锁口令</span>
+                </div>
+                <button class="qr-confirm-btn" onclick="showPasscodeInput()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M4 10L8 14L16 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    我已完成支付
+                </button>
+                <p class="qr-note">支付遇到问题？请联系客服处理</p>
+            </div>
+        </div>
+
+        <!-- 口令验证弹窗 -->
+        <div class="passcode-modal" id="passcode-modal" style="display:none;">
+            <div class="passcode-backdrop" onclick="closePasscodeModal()"></div>
+            <div class="passcode-box">
+                <button class="qr-close-btn" onclick="closePasscodeModal()">✕</button>
+                <div class="passcode-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="4" y="12" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 12V8C9 5.24 11.24 3 14 3C16.76 3 19 5.24 19 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="14" cy="19" r="2" fill="currentColor"/>
+                        <path d="M14 21V23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="passcode-title">输入解锁口令</h3>
+                <p class="passcode-desc">请输入付款后获得的口令完成验证</p>
+                <div class="passcode-input-wrap">
+                    <input type="text" id="passcode-input" class="passcode-input" 
+                           placeholder="请输入口令" maxlength="20" autocomplete="off"
+                           onkeydown="if(event.key==='Enter')verifyPasscode()">
+                    <div class="passcode-error" id="passcode-error" style="display:none;">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M5 5L9 9M9 5L5 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                        <span id="passcode-error-text">口令错误，请检查后重试</span>
+                    </div>
+                </div>
+                <button class="passcode-submit-btn" id="passcode-submit-btn" onclick="verifyPasscode()">
+                    验证并解锁
+                </button>
+                <p class="passcode-help">还没有口令？付款后加微信 <strong>JiangHua_shijian</strong> 获取</p>
+            </div>
+        </div>
+
+        <!-- 退出确认弹窗 -->
+        <div class="confirm-modal" id="confirm-modal" style="display:none;">
+            <div class="confirm-backdrop" onclick="closeConfirm()"></div>
+            <div class="confirm-box">
+                <h3>确定要退出测试吗？</h3>
+                <p>退出后当前进度将不会保存</p>
+                <div class="confirm-actions">
+                    <button class="confirm-btn cancel" onclick="closeConfirm()">继续答题</button>
+                    <button class="confirm-btn quit" onclick="quitTest()">确定退出</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="personalities.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
